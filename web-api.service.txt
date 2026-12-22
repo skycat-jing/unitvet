@@ -1,0 +1,11 @@
+[Unit]
+Description=Internal web API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c "/opt/api/bin/api --port 8080"
+ReadWritePaths=/
+PrivateTmp=no
+RestartSec=0
